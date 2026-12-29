@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will the drawer clear the sliding door? · Side by Side</title>
+<meta name="description" content="Slide the door, move the drawer and check both edges. Try the geometry, download one JS file and test your own layout offline.">
+<link rel="stylesheet" href="demo.css">
+<script defer src="clearance.js"></script>
+<script defer src="demo.js"></script>
+</head>
+<body>
+<header>
+ <a class="wordmark" id="home" href="../?lang=en">
+  <svg viewBox="0 0 35 26" width="34" height="26" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 3v20h31V3H2zm11 0v20M23 3v20"/><path stroke="#d06432" d="M5 13h5m6-3h4m6 6h4"/></svg> Side by Side
+ </a>
+ <nav><a id="code" href="https://github.com/Vanilla99/side-by-side/tree/main/clearance">GitHub ↗</a><a id="lang" href="?lang=zh" lang="zh">中文</a></nav>
+</header>
+<main>
+ <div class="intro">
+   <p class="eyebrow" data-zh="02　移门柜　／　横向净空">02　 SLIDING DOORS　/　SIDE CLEARANCE</p>
+   <h1 data-zh="开口更宽，抽屉怎么还会撞？">Why does the drawer catch?</h1>
+   <p data-zh="抽面宽 54 厘米，开口有 55 厘米。试着挪动移门，再把抽屉往左挪一点。">A 54 cm drawer front catches in a 55 cm opening. Try sliding the door, then moving the drawer left.</p>
+ </div>
+ <noscript>This interactive example needs JavaScript. 请开启 JavaScript 体验试算。</noscript>
+ <section class="experiment" aria-label="Demo">
+  <div class="plate">
+   <div class="caption"><span data-zh="正视图">FRONT VIEW</span><span data-zh="左内壁为 0　·　厘米">From the left wall　·　cm</span></div>
+   <svg viewBox="0 0 700 322" role="img" aria-labelledby="diagramTitle">
+    <title id="diagramTitle">Cabinet front and sliding door</title>
+    <defs>
+     <pattern id="wood" width="94" height="102" patternUnits="userSpaceOnUse">
+      <rect width="94" height="102" fill="#e4c294"/>
+      <path d="M2-10C2 54 13 62 6 116M38-8C32 34 46 74 40 108M65-14Q56 30 66 69T64 136M86-8Q83 12 88 34T86 105" stroke="#ac7949" stroke-opacity=".27" stroke-width="1.8" fill="none"/>
+      <path d="M19-4Q11 46 19 76T19 111M52-9L52 110M77-7V110" stroke="#fff4d5" stroke-opacity=".42" stroke-width="2" fill="none"/>
+     </pattern>
+     <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="#cc4622"/><path d="M2 0V10" stroke="#ffb170" stroke-width="3"/>
+     </pattern>
+     <clipPath id="cavity"><rect x="40" y="65" width="620" height="186"/></clipPath>
+    </defs>
+    <g stroke="#565e5a" stroke-width="2" fill="none">
+     <path id="top" d="M40 54V39H535V54"/>
+     <path id="bottom" d="M58 263v15H544V263"/>
+    </g>
+    <g text-anchor="middle" font-weight="600" font-size="24" fill="#24423e">
+     <text id="openingLabel" x="287" y="29">0 – 55</text>
+     <text id="frontLabel" x="301" y="310">2 – 56</text>
+    </g>
+    <rect x="26" y="53" width="648" height="210" rx="3" fill="url(#wood)" stroke="#92724d" stroke-width="2"/>
+    <rect x="40" y="65" width="620" height="186" fill="#2d3935"/>
+    <g clip-path="url(#cavity)">
+     <g id="front">
+      <rect y="85" width="486" height="146" rx="3" fill="#12655d" stroke="#182c29" stroke-width="2"/>
+      <path d="M2 88H484" stroke="#5c958c" stroke-width="3"/>
+      <rect x="188" y="133" width="110" height="15" rx="6" fill="#0b3e39"/>
+      <rect x="188" y="129" width="110" height="12" rx="5" fill="#e6d5bb"/>
+      <text x="243" y="197" font-size="25" text-anchor="middle" fill="#f9f7e9" data-zh="抽面 54 cm">54 cm front</text>
+     </g>
+     <g id="door">
+      <rect width="240" y="64" height="190" fill="url(#wood)" stroke="#7e5e38" stroke-width="3"/>
+      <rect x="18" y="124" width="13" height="68" rx="6" fill="#79573a"/>
+     </g>
+     <rect id="overlap" y="85" height="146" fill="url(#hatch)"/>
+     <path id="touch" stroke="#ffb126" stroke-width="5"/>
+    </g>
+    <path id="pointer" d="" fill="#ca4622"/>
+   </svg>
+   <div class="results" aria-live="polite" aria-atomic="true">
+    <strong id="state"></strong><span id="numbers"></span>
+   </div>
+  </div>
+  <div class="controls">
+   <h2 data-zh="把门往右推">Slide the door</h2>
+   <div class="presets" role="group" aria-labelledby="bLabel">
+    <button data-b="55">55 cm</button><button data-b="56">56 cm</button><button data-b="58">58 cm</button>
+   </div>
+   <label for="b"><span id="bLabel" data-zh="开口右边">Opening, right edge</span> <output id="bOut" for="b"></output></label>
+   <input id="b" type="range" min="49" max="64" step=".5" value="55">
+   <label for="c"><span data-zh="抽面左边">Drawer, left edge</span> <output id="cOut" for="c"></output></label>
+   <input id="c" type="range" min="0" max="8" step=".25" value="2">
+   <button id="align" class="primary"></button>
+   <small data-zh="仅判断横向间隙。实装还要复测拉手、轨道和安装余量。">Checks horizontal clearance only. Measure handles, rails and installation tolerances separately.</small>
+  </div>
+ </section>
+ <section class="example">
+  <div><h2 data-zh="用自己的读数试试">Try your measurements</h2>
+   <p data-zh="四个数都从同一面内壁量起。负值表示遮挡，零表示相碰。center 给出居中所需的位移，向左为负。">Measure all four edges from the same wall. Negative gaps mean overlap. Zero means contact. A negative center shift moves the drawer left.</p>
+   <a href="clearance.js" download data-zh="下载 clearance.js ↓">Download clearance.js ↓</a>
+   <a href="https://github.com/Vanilla99/side-by-side/blob/main/clearance/clearance.test.cjs" data-zh="看边界测试 ↗">See boundary tests ↗</a>
+  </div>
+  <div class="source">
+   <div><span>Node.js · CommonJS</span><button id="copy" data-zh="复制代码">Copy code</button></div>
+   <pre><code id="snippet"></code></pre>
+  </div>
+ </section>
+</main>
+<footer><a id="more" href="../?lang=en" data-zh="← 试放三只盒子">← Fit three bins</a><a href="https://github.com/Vanilla99/side-by-side" data-zh="想留着下次用？在 GitHub 加星 ☆">Save this project on GitHub ☆</a></footer>
+</body>
+</html>

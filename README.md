@@ -1,4 +1,39 @@
-# Side by Side · 差四毫米
+# Side by Side · Cabinet clearance you can see
+
+[Move the sliding door](https://vanilla99.github.io/side-by-side/clearance/?lang=en) · [移门抽屉试算](https://vanilla99.github.io/side-by-side/clearance/?lang=zh) · [Fit three bins](https://vanilla99.github.io/side-by-side/?lang=en) · [三格柜装配](https://vanilla99.github.io/side-by-side/?lang=zh&mode=assembly)
+
+A 54 cm drawer can catch in a 55 cm opening. The front runs from 2 to 56 cm, so the door still covers the last centimetre. Slide the door to 56 for contact, or to 58 to leave 2 cm on both sides.
+
+[![Sliding the door from 55 to 58 cm, then moving the drawer 1.5 cm left in the original opening](clearance/slide.gif)](https://vanilla99.github.io/side-by-side/clearance/?lang=en)
+
+## Check four edges in JavaScript
+
+Save [clearance.js](clearance/clearance.js) beside your Node script. No packages, build or network calls. In the browser, load the file as a classic script and use `DrawerClearance.checkDrawer`.
+
+```js
+const {checkDrawer} = require('./clearance.js')
+const fit = checkDrawer({opening: [0, 55], drawer: [2, 56], unit: 'cm'})
+console.log(fit.state, fit.left, fit.right) // blocked 2 -1
+console.log(fit.center) // -1.5 moves the drawer left, leaving 0.5 cm per side
+```
+
+Measure both pairs from the same inner wall, increasing to the right. Use one unit (`mm`, `cm` or `in`), non-negative coordinates up to one million and up to six decimal places. For either pair the second edge must be greater than the first. The helper throws on invalid inputs.
+
+| State | Edge gaps | What it means |
+| --- | --- | --- |
+| `blocked` | Either negative | The drawer extends beyond the opening. |
+| `touch` | Neither negative, at least one zero | Contact. No free space on that side. |
+| `clear` | Both positive | Horizontal clearance on both sides. |
+
+For a fixed opening, a shift strictly between `min` and `max` clears both edges. Negative shifts move left. When no such shift exists, `center` is `null`. Check tracks, handles, depth and installation tolerances on the actual cabinet.
+
+**[Run the tests](clearance/clearance.test.cjs)** with `node --test clearance/clearance.test.cjs` from the repository root. Cases include two-sided obstruction, exact contact, mixed decimal precision, unit conversion and a sweep of integer layouts.
+
+## 移门推到底，抽屉为什么还会撞？
+
+松开手，让门停稳。从同一侧内壁量净开口和抽面的左右边。开口从 0 到 55 厘米，抽面从 2 到 56 厘米，右边还被挡住 1 厘米。点 [56 厘米](https://vanilla99.github.io/side-by-side/clearance/?lang=zh&b=56&c=2) 看相碰，再点 58 看两边各余 2 厘米。回到 55，试试只挪抽屉。网页能复制当前读数的代码。只核横向位置，实装请另核拉手、滑轨和施工余量。
+
+## Three bins · 差四毫米
 
 [试放三只盒子](https://vanilla99.github.io/side-by-side/?lang=zh)　·　[看装配](https://vanilla99.github.io/side-by-side/?lang=zh&mode=assembly)　·　[English](https://vanilla99.github.io/side-by-side/?lang=en)　·　[Explore the model](https://vanilla99.github.io/side-by-side/?lang=en&mode=assembly)
 
