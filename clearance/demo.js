@@ -66,17 +66,24 @@ function redraw() {
   $('copy').textContent = copyLabel;
   $('lang').search = new URLSearchParams({lang:zh?'en':'zh',b,c});
 }
+function syncAddress() {
+  const url = new URL(location.href);
+  for (const id of ['b','c']) url.searchParams.set(id, $(id).value);
+  history.replaceState(history.state, '', url);
+}
 for (const id of ['b','c']) {
   const value = new URLSearchParams(location.search).get(id);
   if (value && Number(value) >= Number($(id).min) && Number(value) <= Number($(id).max)) $(id).value = value;
   $(id).addEventListener('input',redraw);
+  $(id).addEventListener('change',syncAddress);
 }
 document.querySelectorAll('[data-b]').forEach(btn => btn.addEventListener('click',() => {
   $('c').value = 2;
   $('b').value = btn.dataset.b;
   redraw();
+  syncAddress();
 }));
-$('align').addEventListener('click',() => { $('c').value = target; redraw(); });
+$('align').addEventListener('click',() => { $('c').value = target; redraw(); syncAddress(); });
 $('copy').addEventListener('click',async () => {
   try {
     await navigator.clipboard.writeText($('snippet').textContent);
