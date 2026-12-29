@@ -8,7 +8,9 @@ A 54 cm drawer can catch in a 55 cm opening. The front runs from 2 to 56 cm, so 
 
 ## Check four edges in JavaScript
 
-Save [clearance.js](clearance/clearance.js) beside your Node script. No packages, build or network calls. In the browser, load the file as a classic script and use `DrawerClearance.checkDrawer`.
+[Try a 3 cm trim strip](https://vanilla99.github.io/side-by-side/clearance/?lang=en&b=58&c=2#readings). Set the opening’s left edge to `3` and keep the other readings at `58`, `2`, `56`. The result changes from `clear 2 2` to `blocked -1 2`. Copy the code to run your own case. The link keeps the slider example.
+
+In the demo, choose **Download clearance.js**. Save the copied code as `check.cjs` in the same empty folder and run `node check.cjs`. No packages, build or network calls. In the browser, load [clearance.js](clearance/clearance.js) as a classic script and use `DrawerClearance.checkDrawer`.
 
 ```js
 const {checkDrawer} = require('./clearance.js')
@@ -32,6 +34,8 @@ For a fixed opening, a shift strictly between `min` and `max` clears both edges.
 **[Run the tests](clearance/clearance.test.cjs)** with `node --test clearance/clearance.test.cjs` from the repository root. Cases include two-sided obstruction, exact contact, mixed decimal precision, unit conversion and a sweep of integer layouts.
 
 ## 移门推到底，抽屉为什么还会撞？
+
+[左边有 3 厘米挡条](https://vanilla99.github.io/side-by-side/clearance/?lang=zh&b=58&c=2#readings)。把净开口左边从 0 改成 3，另三个数保持 58、2、56。左边挡 1 厘米，右边仍余 2 厘米。网址保留滑块示例，手填值可随代码复制。把复制的代码存为 `check.cjs`，和下载的 `clearance.js` 放在同一个空目录，运行 `node check.cjs`。
 
 松开手，让门停稳。从同一侧内壁量净开口和抽面的左右边。开口从 0 到 55 厘米，抽面从 2 到 56 厘米，右边还被挡住 1 厘米。点 [56 厘米](https://vanilla99.github.io/side-by-side/clearance/?lang=zh&b=56&c=2) 看相碰，再点 58 看两边各余 2 厘米。回到 55，试试只挪抽屉。网页能复制当前读数的代码。只核横向位置，实装请另核拉手、滑轨和施工余量。
 

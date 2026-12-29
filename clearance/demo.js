@@ -1,26 +1,30 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const lang = new URLSearchParams(location.search).get('lang');
-const zh = lang === 'zh' || (!lang && navigator.language.startsWith('zh'));
+let zh = lang === 'zh' || (!lang && navigator.language.startsWith('zh'));
 const say = (chinese, english) => zh ? chinese : english;
-if (zh) {
-  document.documentElement.lang = 'zh';
-  document.title = '开口更宽，抽屉怎么还会撞？ · Side by Side';
-  document.querySelectorAll('[data-zh]').forEach(el => el.textContent = el.dataset.zh);
-  const title = document.querySelector('h1');
-  const line = document.createElement('span');
-  line.textContent = '抽屉怎么还会撞？';
-  title.replaceChildren('开口更宽，',line);
-  $('lang').href = '?lang=en';
-  $('lang').lang = 'en';
-  $('lang').textContent = 'EN';
-  $('home').href = $('more').href = '../?lang=zh';
+const englishTitle = document.title;
+const labels = Array.from(document.querySelectorAll('[data-zh]'), el => [el,el.textContent]);
+function translate() {
+  document.documentElement.lang = say('zh','en');
+  document.title = say('开口更宽，抽屉怎么还会撞？ · Side by Side',englishTitle);
+  for (const [el,en] of labels) el.textContent = say(el.dataset.zh,en);
+  if (zh) {
+    const line = document.createElement('span');
+    line.textContent = '抽屉怎么还会撞？';
+    document.querySelector('h1').replaceChildren('开口更宽，',line);
+  }
+  $('lang').lang = say('en','zh');
+  $('lang').textContent = say('EN','中文');
+  $('home').href = $('more').href = '../?lang=' + document.documentElement.lang;
 }
+translate();
 const {checkDrawer} = DrawerClearance;
 const X = value => 40 + value * 9;
 const asPath = (id, path) => $(id).setAttribute('d', path);
 let target;
-const copyLabel = $('copy').textContent;
+const fields = Array.from($('edges').querySelectorAll('input'));
+let editing = false;
 function redraw() {
   const b = $('b').valueAsNumber, c = $('c').valueAsNumber, d = c + 54;
   const {state, left, right, center, canShift} = checkDrawer({opening:[0,b], drawer:[c,d]});
@@ -54,18 +58,68 @@ function redraw() {
   $('align').textContent = !canShift ? say('开口须大于 54 cm','Open beyond 54 cm') :
     center === 0 ? say('已居中','Already centered') :
     (center < 0 ? say('抽屉向左挪 ','Move left ') : say('抽屉向右挪 ','Move right ')) + Math.abs(center) + say(' cm，试试居中',' cm to center');
+  $('lang').search = new URLSearchParams({lang:zh?'en':'zh',b,c});
+  if (!editing) {
+    fields.forEach((field,i) => field.value = [0,b,c,d][i]);
+    $('unit').value = 'cm';
+  }
+  writeExample();
+}
+function writeExample() {
+  const unit = $('unit').value;
+  const values = fields.map(field => field.value);
+  $('edited').hidden = !editing;
+  $('copy').textContent = say('复制代码','Copy code');
+  let fit;
+  try {
+    fit = checkDrawer({opening:values.slice(0,2),drawer:values.slice(2),unit});
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
+    $('copy').disabled = true;
+    $('snippet').textContent = '';
+    $('gaps').dataset.state = 'invalid';
+    $('gaps').textContent =
+      error.message === 'opening' ? say('净开口右边的读数要大于左边。','Opening: the right edge must be farther from the wall.') :
+      error.message === 'drawer' ? say('抽面右边的读数要大于左边。','Drawer: the right edge must be farther from the wall.') :
+      error.message.startsWith('Ambiguous') ? say('一千请写 1000，一请写 1.000。','Enter 1000 for one thousand or 1.000 for one.') :
+      say('请填齐四个读数，范围 0 到 1000000，最多六位小数。','Enter four readings from 0 to 1000000 with up to six decimal places.');
+    return;
+  }
+  const {state,left,right} = fit;
+  // Emit numeric literals even when the tape readings use decimal commas.
+  const [a,b,c,d] = values.map(value => DrawerClearance.convert(value,unit,unit));
+  $('copy').disabled = false;
+  $('gaps').dataset.state = state;
+  $('gaps').replaceChildren(...[left,right].map((gap,i) => {
+    const side = document.createElement('span');
+    const label = i ? say('右 ','Right ') : say('左 ','Left ');
+    side.textContent = label + gap + ' ' + unit;
+    if (gap < 0) side.className = 'blocked';
+    return side;
+  }));
   $('snippet').textContent = [
     "const {checkDrawer} = require('./clearance.js')",
     'const fit = checkDrawer({',
-    '  opening: [0, ' + b + '],',
-    '  drawer: [' + c + ', ' + d + "], unit: 'cm'",
+    '  opening: [' + a + ', ' + b + '],',
+    '  drawer: [' + c + ', ' + d + "], unit: '" + unit + "'",
     '})',
     'console.log(fit.state, fit.left, fit.right)',
     '// ' + state + ' ' + left + ' ' + right
   ].join('\n');
-  $('copy').textContent = copyLabel;
-  $('lang').search = new URLSearchParams({lang:zh?'en':'zh',b,c});
 }
+$('edges').addEventListener('input',() => { editing = true; writeExample(); });
+$('reset').addEventListener('click',() => { editing = false; redraw(); });
+// Keep the draft in the current tab, never in the link or browser storage.
+$('lang').addEventListener('click',event => {
+  if (!editing || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  zh = !zh;
+  const url = new URL(location.href);
+  url.searchParams.set('lang',say('zh','en'));
+  history.replaceState(history.state,'',url);
+  translate();
+  redraw();
+});
 function syncAddress() {
   const url = new URL(location.href);
   for (const id of ['b','c']) url.searchParams.set(id, $(id).value);

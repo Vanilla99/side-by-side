@@ -83,9 +83,30 @@
    <small data-zh="仅判断横向间隙。实装还要复测拉手、轨道和安装余量。">Checks horizontal clearance only. Measure handles, rails and installation tolerances separately.</small>
   </div>
  </section>
- <section class="example">
-  <div><h2 data-zh="用自己的读数试试">Try your measurements</h2>
-   <p data-zh="四个数都从同一面内壁量起。负值表示遮挡，零表示相碰。center 给出居中所需的位移，向左为负。">Measure all four edges from the same wall. Negative gaps mean overlap. Zero means contact. A negative center shift moves the drawer left.</p>
+ <section class="example" id="readings">
+  <div><h2 data-zh="卷尺的 0 对准柜子左内壁">Measure from the left wall</h2>
+   <p data-zh="卷尺别动，先读净开口的左右边，再读抽面两端。填入四个数试试代码。">Hold the zero end of the tape against the inside wall. Read both edges of the opening, then both edges of the drawer front.</p>
+   <table id="edges">
+    <thead><tr>
+     <th><span id="unitLabel" hidden data-zh="读数单位">Input unit</span>
+      <select id="unit" aria-labelledby="unitLabel" aria-describedby="unitHint"><option>cm</option><option>mm</option><option>in</option></select></th>
+     <th id="left" data-zh="左边">Left</th><th id="right" data-zh="右边">Right</th>
+    </tr></thead>
+    <tbody>
+     <tr><th id="opening" data-zh="净开口">Opening</th>
+      <td><input id="openLeft" aria-labelledby="opening left" inputmode="decimal"></td>
+      <td><input id="openRight" aria-labelledby="opening right" inputmode="decimal"></td></tr>
+     <tr><th id="drawer" data-zh="抽面">Drawer front</th>
+      <td><input id="drawLeft" aria-labelledby="drawer left" inputmode="decimal"></td>
+      <td><input id="drawRight" aria-labelledby="drawer right" inputmode="decimal"></td></tr>
+    </tbody>
+   </table>
+   <small id="unitHint" data-zh="改单位时保留原数字。负数表示遮挡，0 表示贴边。">Changing units keeps the numbers as typed. Negative gaps mean overlap. Zero means contact.</small>
+   <output id="gaps"></output>
+   <div id="edited" hidden>
+    <small data-zh="手填值只更新这段代码。网址仍指向滑块示例。">Your edits change the code only. The link still opens the slider example.</small>
+    <button id="reset" data-zh="用滑块读数替换这四个数">Replace with slider values</button>
+   </div>
    <a href="clearance.js" download data-zh="下载 clearance.js ↓">Download clearance.js ↓</a>
    <a href="https://github.com/Vanilla99/side-by-side/blob/main/clearance/clearance.test.cjs" data-zh="看边界测试 ↗">See boundary tests ↗</a>
   </div>
