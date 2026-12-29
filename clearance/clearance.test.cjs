@@ -49,6 +49,14 @@ test('mm / cm / in conversions do not introduce false contact',()=>{
   assert.equal(read(0,550,20,560,'mm').right,-10);
   assert.equal(read(0,1,0,1.000001,'in').right,-.000001);
 });
+test('a thousands separator must not turn a 1000 mm opening into 1 mm',()=>{
+  assert.throws(()=>read(0,'1,000',20,560,'mm'), RangeError);
+  assert.throws(()=>convert(' 12,345 ','mm','cm'), RangeError);
+  assert.equal(read(0,'1000',20,560,'mm').right,440);
+  assert.equal(convert('1.000','mm','mm'),1);
+  assert.equal(ticks('0,125','in'),ticks('.125','in'));
+  assert.equal(ticks('1,25','cm'),ticks('1.25','cm'));
+});
 test('reject missing, reversed, zero-width and malformed readings',()=>{
   for(const args of [[1,1,0,2],[20,15,0,2],[0,1,2,2],[0,5,4,1],[-1,55,2,56],[0,55,2,56,'feet']])
     assert.throws(()=>read(...args));

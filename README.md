@@ -19,6 +19,8 @@ console.log(fit.center) // -1.5 moves the drawer left, leaving 0.5 cm per side
 
 Measure both pairs from the same inner wall, increasing to the right. Use one unit (`mm`, `cm` or `in`), non-negative coordinates up to one million and up to six decimal places. For either pair the second edge must be greater than the first. The helper throws on invalid inputs.
 
+For text readings, omit thousands separators. Decimal commas like `0,75` work, but `1,000` is ambiguous and throws. Write `1000` for one thousand or `1.000` for one.
+
 | State | Edge gaps | What it means |
 | --- | --- | --- |
 | `blocked` | Either negative | The drawer extends beyond the opening. |

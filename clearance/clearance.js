@@ -12,7 +12,10 @@
   }
   function ticks(value, unit) {
     if (typeof value !== 'number' && typeof value !== 'string') throw new TypeError('number');
-    const text = String(value).trim().replace(',', '.');
+    const raw = String(value).trim();
+    if (/^[1-9]\d{0,2},\d{3}$/.test(raw))
+      throw new RangeError('Ambiguous comma. Use 1000 for one thousand or a decimal point for fractions.');
+    const text = raw.replace(',', '.');
     if (!/^(?:\d+(?:\.\d{0,6})?|\.\d{1,6})$/.test(text)) throw new RangeError('number');
     const n = Number(text);
     if (n > 1000000) throw new RangeError('range');
