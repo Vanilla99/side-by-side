@@ -327,6 +327,7 @@ pre{font:12px/1.4 var(--mono);white-space:pre-wrap;word-break:break-word}
  </div>
  </div>
  <div class="contact">
+ <a id="cabinet-views" href="./views/index.html?lang=zh" class="link"><span data-en="Rotate the same view 90° · CadQuery + SVG →">同一面，怎么转九十度？下载建模与出图脚本 →</span></a>
  <a id="sliding-demo" href="./clearance/index.html?lang=zh" class="link"><span data-en="Will a 54 cm drawer clear a 55 cm opening? →">55 厘米的开口，能拉出 54 厘米的抽屉吗？→</span></a>
  <p data-en="The cabinet is a demonstration by Vanilla99. No order is placed here. Agree on scope, price and timing separately.">这是 Vanilla99 的演示作品。复制提纲不会提交订单。范围、费用和交期另行商定。</p>
  <a href="https://www.bilibili.com/video/BV1Ea25z6Esn/" target="_blank" rel="noopener" class="link"><span data-en="Message the maker via Bilibili">去 B 站，点作者头像私信</span> <!-- @license lucide-static v1.96.0 - ISC -->
@@ -539,6 +540,7 @@ SOFTWARE.
   const drawerDemo = document.getElementById('sliding-demo');
   function linkDrawerDemo() {
     drawerDemo.search = document.documentElement.lang === 'en' ? '?lang=en' : '?lang=zh';
+    document.getElementById('cabinet-views').search = drawerDemo.search;
   }
   linkDrawerDemo();
   new MutationObserver(linkDrawerDemo).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});

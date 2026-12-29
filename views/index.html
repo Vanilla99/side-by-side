@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One cabinet, three SVGs · Side by Side</title>
+<style>
+:root { --ink:#12433e; --line:#c5cec6; --accent:#a74322; color:var(--ink); background:#f8f6ef; font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif; }
+body { max-width:1080px; margin:auto; padding:0 5vw 3rem; }
+header, footer, figcaption, .bar { display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; gap:.35em 1em; }
+header, footer { padding:1rem 0; font-size:.94rem; }
+header { border-bottom:1px solid var(--line); }
+footer { border-top:1px solid var(--line); }
+a { color:inherit; text-underline-offset:.23em; }
+a:hover { color:var(--accent); }
+header strong { letter-spacing:-.04em; font-size:1.25rem; }
+h1 { font:500 clamp(2.1rem,5.3vw,4rem)/1.14 Georgia,"Songti SC",serif; letter-spacing:-.035em; margin:.65em 0 .35em; text-wrap:balance; }
+p { margin:.5rem 0 1.4rem; max-width:68ch; text-wrap:pretty; }
+[lang=zh] h1 { font-weight:600; }
+.bar { border-top:1px solid var(--line); padding:1rem 0; }
+label { font-weight:600; color:var(--accent); cursor:pointer; display:flex; align-items:center; gap:.6em; min-height:40px; }
+input { accent-color:var(--accent); width:1.1rem; height:1.1rem; margin:0; }
+code { font-size:.92em; font-family:ui-monospace,SFMono-Regular,monospace; }
+small { font-size:.86em; color:#475f58; }
+.sheet { display:grid; grid-template-columns:minmax(0,940fr) minmax(0,328fr); gap:1.5rem 3%; margin:.4rem 0 2.1rem; }
+figure { margin:0; min-width:0; }
+figure:nth-child(2) { grid-column:2; grid-row:1 / span 2; }
+figcaption { padding-bottom:.45rem; line-height:1.4; }
+figure>a { display:block; background:#fff; position:relative; }
+img { display:block; width:100%; height:auto; }
+svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; fill:#ff974e; fill-opacity:.35; stroke:var(--accent); stroke-width:1.5; }
+main:has(input:not(:checked)) svg { visibility:hidden; }
+figure>small { display:block; padding-top:.5rem; }
+.note { border-top:1px solid var(--line); padding-top:1rem; }
+h2 { font-size:1.2rem; margin:.2rem 0; }
+pre { background:#e9ede4; padding:1rem; white-space:pre-wrap; overflow-wrap:anywhere; border-left:3px solid var(--ink); }
+details{margin-bottom:1.3rem}summary{cursor:pointer;font-weight:600}
+.btn { font-size:.94rem; color:inherit; background:none; border:none; text-decoration:underline; cursor:pointer; text-underline-offset:.23em; }
+@media(max-width:700px){
+ .sheet { display:block; }
+ figure { margin-bottom:1.6rem; }
+ figure:nth-child(2) a { width:min(100%, 195px); margin:auto; }
+ figure:nth-child(2) { border-block:1px solid var(--line); padding-block:1rem; }
+ figure:nth-child(2)>small { text-align:center; }
+ figcaption { font-size:.96rem; }
+ pre { font-size:.81rem; }
+}
+</style>
+<header><strong><a href="../index.html?lang=en" id="cabinet">Side by Side</a></strong><div>CadQuery 2.8.0　 <button class="btn" id="lang" lang="zh">中文</button></div></header>
+<main>
+<h1 data-zh="同一面，怎么转九十度？">Same face, a quarter turn</h1>
+<p data-zh="先看最宽的盒子。站在柜子正前方，把图上的“上”从柜顶换成柜子右边。这只盒子就从左侧移到下方。换到俯视角，才看得见盒内。">Follow the widest bin. Stay in front of the cabinet and point its right end up the page. The bin moves from the left edge to the bottom. Look down from above to see inside.</p>
+<div class="bar"><label><input id="mark" type="checkbox" checked><span data-zh="标出 280 毫米宽的盒子">Trace the 280 mm bin</span></label><small data-zh="点图看原始 SVG　·　尺寸单位为毫米">Open any drawing for its raw SVG · dimensions in mm</small></div>
+<div class="sheet">
+<figure>
+ <figcaption><strong data-zh="① 正面">01　Front</strong><small>900 × 288</small></figcaption>
+ <a href="front.svg"><img src="front.svg" width="940" height="328" alt="Front view, left bin is wider"><svg aria-hidden="true" viewBox="0 0 940 328"><rect x="40" y="80" width="280" height="210"/></svg></a>
+ <small data-zh="从 −Y 看，朝上为 +Z　·　手孔在上">Eye −Y　·　Up +Z　·　Slots near the top</small>
+</figure>
+<figure>
+ <figcaption><strong data-zh="② 转九十度">02　Turned</strong><small>288 × 900</small></figcaption>
+ <a href="turned.svg"><img src="turned.svg" width="328" height="940" alt="Same front, wider bin at bottom"><svg aria-hidden="true" viewBox="0 0 328 940"><rect x="80" y="620" width="210" height="280"/></svg></a>
+ <small data-zh="从 −Y 看，朝上为 +X　·　手孔在左">Eye −Y　·　Up +X　·　Slots on the left</small>
+</figure>
+<figure>
+ <figcaption><strong data-zh="③ 俯视，拿掉顶板">03　Top, cap removed</strong><small>900 × 300</small></figcaption>
+ <a href="top.svg"><img src="top.svg" width="940" height="340" alt="Top view, bins set 10 mm back from front"><svg aria-hidden="true" viewBox="0 0 940 340"><rect x="40" y="46" width="280" height="264"/></svg></a>
+ <small data-zh="从 +Z 看，朝上为 +Y　·　盒子离前沿 10 毫米">Eye +Z　·　Up +Y　·　Bins sit 10 mm behind the front edge</small>
+</figure>
+</div>
+<div class="note">
+<h2 data-zh="先定朝上的轴，再导出">Choose the top of the page</h2>
+<p data-zh="CadQuery 2.8.0 的 SVG 导出器会忽略 up。这份示例先把零件放到观察平面的局部坐标里，再从局部 +Z 方向导出。原模型不变。">CadQuery 2.8.0 ignores the SVG option <code>up</code>. Here we express the part in the viewing plane’s coordinates, then export from local +Z. The source shape stays intact.</p>
+<pre><code>eye, up = (0, -1, 0), (1, 0, 0)
+right = cq.Vector(up).cross(cq.Vector(eye))
+plane = cq.Plane((0, 0, 0), xDir=right, normal=eye)
+view = plane.toLocalCoords(part)</code></pre>
+<p data-zh="图中保留六块板、三只盒子的实寸和位置，省略木销和圆角。只用于说明投影方向。">The example preserves the dimensions and positions of six panels and three bins. It omits dowels and fillets. Use it to study projection only.</p>
+<details><summary data-zh="怎样重新生成三张图？">How do I regenerate the drawings?</summary>
+<p data-zh="下载两个脚本，放在一个空文件夹。使用 Python 3.12 的独立环境，在该目录执行以下命令。最后一行会覆盖三个同名的 SVG。">Save both scripts in an empty folder. Run these commands there in a fresh Python 3.12 environment. The last command replaces the three SVGs.</p>
+<pre><code>python -m pip install cadquery==2.8.0
+python check_views.py
+python cabinet.py</code></pre></details>
+</div>
+</main>
+<footer><a href="cabinet.py" download data-zh="下载生成脚本 ↓">Download cabinet.py ↓</a><a href="check_views.py" download data-zh="下载校验脚本 ↓">Download check_views.py ↓</a><a href="README.md" download data-zh="下载说明 ↓">Download README ↓</a><a href="https://github.com/Vanilla99/side-by-side/tree/main/views">GitHub ↗</a></footer>
+<script>
+const lang = document.querySelector('#lang');
+const ui = new URLSearchParams(location.search).get('lang');
+function render(zh) {
+ document.documentElement.lang = zh ? 'zh' : 'en';
+ document.title = zh ? '三格柜的三个视角 · Side by Side' : 'One cabinet, three SVGs · Side by Side';
+ for (const e of document.querySelectorAll('[data-zh]')) {
+   e.dataset.en ??= e.textContent;
+   e.textContent = zh ? e.dataset.zh : e.dataset.en;
+ }
+ lang.textContent = zh ? 'English' : '中文';
+ lang.lang = zh ? 'en' : 'zh';
+ document.getElementById('cabinet').search = zh ? '?lang=zh' : '?lang=en';
+}
+lang.onclick = () => render(document.documentElement.lang !== 'zh');
+render(ui === 'zh' || (!ui && navigator.language.startsWith('zh')));
+</script>
+</html>

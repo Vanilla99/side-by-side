@@ -53,6 +53,16 @@ In the assembly view the dimensions are fixed. The calculator checks width only.
 
 装配示例由 6 块板、16 根销和 3 个盒子组成。网页可改试算尺寸，可打印、导出，也可以切换到固定的装配样例。仅供观察横向空间和装配顺序，未做实物测试。
 
+## Rotate a drawing without changing the viewpoint
+
+[Compare three SVGs](https://vanilla99.github.io/side-by-side/views/?lang=en) · [三个视角对照](https://vanilla99.github.io/side-by-side/views/?lang=zh) · [Python example](views/cabinet.py) · [Twelve geometry checks](views/check_views.py)
+
+Where did the wide bin go? Turn the **page** a quarter turn while looking at the same front face and the bin moves from the left to the bottom. Look down from above instead and you see the inside of the bins once the top panel is off.
+
+[![Three bins, front view from CadQuery](views/front.svg)](https://vanilla99.github.io/side-by-side/views/?lang=en)
+
+The [standalone example](views/README.md) works with CadQuery 2.8.0. It puts the model in screen coordinates before exporting. It uses the original six panel positions and three bin envelopes, omitting dowels and edge rounds. The script checks SVG dimensions and projected landmarks.
+
 ## About
 
 An original study by Vanilla99 using CadQuery, Blender and AI assistance. This repository contains the published web demo. See Credits on the page for Three.js and Lucide notices. [Feedback](https://github.com/Vanilla99/side-by-side/issues) is public. Please omit private measurements, client files and contact details.
